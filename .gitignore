@@ -1,8 +1,7 @@
 .godot/
 .android/
 android-sdk/
-data/osm/*.pbf
-data/osm/*.osm
+data/osm/
 data/n1/
 *.apk
 *.aab

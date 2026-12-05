@@ -23,14 +23,12 @@ WAY_GROUPS = {
     "roads": {"highway"},
     "waterways": {"waterway"},
     "landuse": {"landuse", "natural"},
+    "natural": {"natural", "water"},
     "buildings": {"building"},
     "structures": {"bridge", "tunnel", "man_made", "railway"},
     "places": {"place"},
     "poi": {"amenity", "shop", "tourism", "leisure", "office"},
 }
-NODE_GROUPS = {"places", "poi", "natural", "water"}
-
-
 def in_bbox(lon: float, lat: float, bbox: tuple[float, float, float, float]) -> bool:
     return bbox[0] <= lon <= bbox[2] and bbox[1] <= lat <= bbox[3]
 
