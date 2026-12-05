@@ -1,0 +1,9 @@
+.godot/
+.android/
+android-sdk/
+*.apk
+*.aab
+*.p12
+*.keystore
+build/
+.cache/
