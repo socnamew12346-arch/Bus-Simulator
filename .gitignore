@@ -4,7 +4,7 @@ android-sdk/
 data/osm/
 data/n1/
 data/n1_audit/
-data/n1_audit_dc/n1_route.json
+data/n1_audit_dc/
 *.apk
 *.aab
 *.p12
