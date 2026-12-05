@@ -1,0 +1,78 @@
+{
+  "source": "OpenStreetMap GeoJSON extraction",
+  "n1_way_count": 316,
+  "length_km_sum_of_mapped_way_segments": 505.521,
+  "connected_endpoint_components_20m": 30,
+  "note": "Length is the sum of mapped N1 way geometries and may include both carriageways; component count is a mapped-geometry gap indicator, not a surveyed road-gap proof.",
+  "places": [
+    {
+      "query": "কাঁচপুর",
+      "found": true,
+      "lat": 23.7021484,
+      "lon": 90.5256138,
+      "name": "কাঁচপুর",
+      "distance_to_n1_m": 144.4,
+      "near_n1_500m": true
+    },
+    {
+      "query": "দাউদকান্দি",
+      "found": true,
+      "lat": 23.5373475,
+      "lon": 90.7152458,
+      "name": "দাউদকান্দি",
+      "distance_to_n1_m": 671.5,
+      "near_n1_500m": false
+    },
+    {
+      "query": "কুমিল্লা",
+      "found": true,
+      "lat": 23.4711813,
+      "lon": 91.1224818,
+      "name": "কুমিল্লা সেনানিবাস",
+      "distance_to_n1_m": 856.5,
+      "near_n1_500m": false
+    },
+    {
+      "query": "ফেনী",
+      "found": true,
+      "lat": 23.0068161,
+      "lon": 91.3965276,
+      "name": "ফেনী",
+      "distance_to_n1_m": 714.6,
+      "near_n1_500m": false
+    },
+    {
+      "query": "মিরসরাই",
+      "found": false,
+      "lat": null,
+      "lon": null,
+      "name": null,
+      "distance_to_n1_m": null,
+      "near_n1_500m": false
+    },
+    {
+      "query": "সীতাকুণ্ড",
+      "found": true,
+      "lat": 22.61804,
+      "lon": 91.6586606,
+      "name": "সীতাকুণ্ড",
+      "distance_to_n1_m": 80.3,
+      "near_n1_500m": true
+    },
+    {
+      "query": "চট্টগ্রাম",
+      "found": true,
+      "lat": 22.3707112,
+      "lon": 91.7723286,
+      "name": "চট্টগ্রাম তোরণ",
+      "distance_to_n1_m": 306.1,
+      "near_n1_500m": true
+    }
+  ],
+  "within_500m_counts": {
+    "buildings": 190212,
+    "water": 920,
+    "bridges": 41
+  },
+  "pbf_md5": "000eafdab33588764575e422d422f80f"
+}

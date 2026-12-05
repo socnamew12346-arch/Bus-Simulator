@@ -91,7 +91,7 @@ class CorridorHandler(osmium.SimpleHandler):
         group = "places" if "place" in keys else "poi" if keys & WAY_GROUPS["poi"] else "natural" if keys & {"natural", "water"} else None
         if group is None:
             return
-        self.groups[group].append(feature(group, "node", n.id, tags, [[round(n.location.lon, 7), round(n.location.lat, 7)]], "Point"))
+        self.groups[group].append(feature(group, "node", n.id, tags, [round(n.location.lon, 7), round(n.location.lat, 7)], "Point"))
         self.counts[group] += 1
 
 

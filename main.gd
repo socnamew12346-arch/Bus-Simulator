@@ -26,6 +26,7 @@ var touch_accel := false
 var touch_brake := false
 var traffic: Array[Node3D] = []
 var road_segments: Array[Node3D] = []
+var osm_route_root: Node3D
 var rng := RandomNumberGenerator.new()
 
 const ROUTES = ["ঢাকা → চট্টগ্রাম", "ঢাকা → সিলেট", "ঢাকা → রাজশাহী", "ঢাকা → খুলনা", "ঢাকা → কক্সবাজার"]
@@ -101,6 +102,10 @@ func _build_world() -> void:
    _add_tree(seg, Vector3(10, 0, 6))
   if i % 3 == 0:
    _add_house(seg, Vector3(14, 0, -5), Color("#e6bd73"))
+ if FileAccess.file_exists("res://data/n1_route.json"):
+  for seg in road_segments: seg.queue_free()
+  road_segments.clear()
+  _build_osm_route()
  # Landmark bridge and Bangla sign.
  var bridge := Node3D.new()
  bridge.position = Vector3(0, 0, -130)
@@ -114,6 +119,50 @@ func _build_world() -> void:
  sign.position = Vector3(0, 4, -6)
  bridge.add_child(sign)
  for i in range(8): _spawn_traffic(i)
+
+func _build_osm_route() -> void:
+ var f := FileAccess.open("res://data/n1_route.json", FileAccess.READ)
+ if f == null: return
+ var parsed = JSON.parse_string(f.get_as_text())
+ if typeof(parsed) != TYPE_DICTIONARY: return
+ osm_route_root = Node3D.new()
+ osm_route_root.name = "OSM_N1_Route"
+ add_child(osm_route_root)
+ var verts := PackedVector3Array()
+ var indices := PackedInt32Array()
+ var origin := Vector2(90.5256138, 23.7021484)
+ var scale := 0.0022
+ var width := 0.055
+ for seg in parsed.get("segments", []):
+  var points: Array = seg.get("coordinates", [])
+  for i in range(points.size() - 1):
+   var a: Array = points[i]
+   var b: Array = points[i + 1]
+   var pa := Vector3((float(a[0]) - origin.x) / scale, 0.04, -(float(a[1]) - origin.y) / scale)
+   var pb := Vector3((float(b[0]) - origin.x) / scale, 0.04, -(float(b[1]) - origin.y) / scale)
+   var d := Vector2(pb.x - pa.x, pb.z - pa.z).normalized()
+   var side := Vector3(-d.y, 0, d.x) * width
+   var base := verts.size()
+   verts.append(pa - side); verts.append(pa + side); verts.append(pb + side); verts.append(pb - side)
+   indices.append_array(PackedInt32Array([base, base + 1, base + 2, base, base + 2, base + 3]))
+ if verts.is_empty(): return
+ var arrays := []
+ arrays.resize(Mesh.ARRAY_MAX)
+ arrays[Mesh.ARRAY_VERTEX] = verts
+ arrays[Mesh.ARRAY_INDEX] = indices
+ var mesh := ArrayMesh.new()
+ mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+ var road := MeshInstance3D.new()
+ road.name = "Real_OSM_N1_Road_Ribbon"
+ road.mesh = mesh
+ road.material_override = mat(Color("#30343b"))
+ osm_route_root.add_child(road)
+ var route_label := Label3D.new()
+ route_label.text = "OSM REAL ROAD • N1 DHAKA–CHATTOGRAM"
+ route_label.font_size = 30
+ route_label.position = Vector3(0, 1.5, 0)
+ route_label.modulate = Color("#ffe89b")
+ osm_route_root.add_child(route_label)
 
 func _add_tree(parent: Node, p: Vector3) -> void:
  cyl(parent, 0.35, 2.3, p + Vector3(0, 1.15, 0), Color("#74502e"))
