@@ -4,3 +4,8 @@
 
 [node name="BangladeshBusSimulator" type="Node3D"]
 script = ExtResource("1")
+
+[node name="RearFollowCamera" type="Camera3D" parent="."]
+position = Vector3(0, 5.2, 14)
+rotation = Vector3(-0.20944, 0, 0)
+current = true
