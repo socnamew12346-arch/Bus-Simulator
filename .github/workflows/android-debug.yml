@@ -54,7 +54,8 @@ jobs:
           cp "$RUNNER_TEMP/godot/templates/templates/android_release.apk" "$HOME/.local/share/godot/export_templates/4.7.2.stable/"
 
       - name: Import Godot project
-        run: "$GODOT_BIN" --headless --editor --path . --import --quit
+        run: |
+          "$GODOT_BIN" --headless --editor --path . --import --quit
 
       - name: Export ARM64 debug APK
         run: |
