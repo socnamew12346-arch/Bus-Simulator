@@ -1,46 +1,37 @@
-# Bangladesh Bus Simulator
+# বাংলাদেশ বাস সিমুলেটর — N1 প্রোটোটাইপ
 
-## Phase 1 status: prototype; N1 route assembly and playable driving are not verified
+এটি বিদ্যমান Godot প্রজেক্টের কাজের প্রোটোটাইপ; পূর্ণাঙ্গ সিমুলেটর বা ফোনে পরীক্ষা করা APK নয়। এই পর্যায়ে কাজের সীমা: N1 route data, চালানো যায় এমন bus prototype, screenshot/map evidence, এবং GitHub Actions debug APK।
 
-This repository currently contains a self-contained Godot 4.7.2 procedural gameplay prototype. It is **not** the final game and must not be described as a complete Bangladesh map or production APK.
+## N1 route data — extraction যাচাই হয়েছে
 
-### Verified in this checkout
+বাংলাদেশের Geofabrik PBF থেকে OSM `relation/9619094` (`type=route`, `route=road`, `ref=N1`; 550 member ways) ব্যবহার করে Dhaka→Chattogram দিকের একটি ধারাবাহিক geometry chain তৈরি হয়েছে। Relation-এর সদস্য তালিকা ভৌগোলিক ক্রমে ছিল না। তাই endpoint connectivity দিয়ে সাজানো হয়েছে; relation-এ বাদ থাকা ৩টি mapped `ref=N1` highway-ও একই PBF থেকে যোগ করা হয়েছে এবং প্রতিটি segment-এ মূল OSM tags রাখা হয়েছে। নির্বাচিত chain-এ ১০৭টি way আছে, যার ১০৪টি relation member।
 
-- Godot 4.7.2 headless editor import completes without errors.
-- `main.tscn` runs for five headless frames without reported runtime errors. This does not verify visual playability, input behavior, or frame rate.
-- `data/n1_route.json` contains 423 OSM ways with 9,252 coordinate points.
-- `tools/audit_n1_connectivity.py` measures endpoint connectivity at a documented 20 m tolerance. The current compact data yields 18 connected components; the largest contains 328 ways and 508.982 km of mapped geometry. Total mapped-way length is 585.285 km.
-- The audit report is stored at `reports/n1_connectivity.json`.
+মাপা road geometry **236.036 km**। এটি অনুরোধের 240–250 km পরিসরের চেয়ে 3.964 km কম। এখানে শুধু নির্বাচিত OSM N1 centerline-গুলোর দৈর্ঘ্য ধরা হয়েছে; Jatrabari anchor থেকে route শুরু পর্যন্ত 1.841 km এবং Chattogram anchor-এ শেষের 0.286 km snap দূরত্ব সড়ক হিসেবে যোগ করা হয়নি। তাই মানটি RHD-এর পূর্ণ road-length figure নয়; অনুপস্থিত শহুরে approach-কে অনুমান করে যোগ করে দৈর্ঘ্য 240 km করা হয়নি।
 
-### Phase 1 work still required
+একটানা line করতে ১৬টি same-layer, forward-aligned endpoint gap-এ সরল connector বসানো হয়েছে। Connector-গুলোর মোট দৈর্ঘ্য 2.414 km; সর্বোচ্চ 229.73 m। সবচেয়ে বড় তিনটি join:
 
-- The compact route JSON omits `oneway`, `lanes`, `width`, and `highway` tags. Parallel carriageways cannot yet be classified, so a 240–250 km single-direction route cannot be responsibly reported from this file.
-- The 18-component result is a geometric endpoint finding, not proof of physical gaps. Ways must be checked against complete OSM source data and ordered along the actual Dhaka–Chattogram route before joining.
-- `main.gd` currently applies a fixed coordinate origin and scale to the route mesh; geographic alignment and route-following driving have not been visually verified.
-- Controls, HUD, camera, bus, road, trees, and traffic remain procedural prototype elements. Runtime/headless checks do not establish that they meet the requested gameplay behavior.
-- No Android APK or device test has been produced.
+| দৈর্ঘ্য | OSM way জোড়া | দুই endpoint (longitude, latitude) |
+|---:|---|---|
+| 229.73 m | `way/660119675` → `way/656171503` | (90.521829, 23.705618) → (90.524042, 23.705213) |
+| 227.29 m | `way/279691066` → `way/279691060` | (91.525878, 22.915634) → (91.526804, 22.913777) |
+| 226.86 m | `way/650722378` → `way/274747552` | (90.569531, 23.659286) → (90.571365, 23.658128) |
 
-### Prototype / placeholder items that must not ship as final
+এই ১৬টি connector মানচিত্রে সরল inferred join—OSM-এ road surface হিসেবে mapped বলে ধরে নেওয়া যাবে না। দুইটি নির্বাচিত `oneway=yes` way (`way/409623411`, `way/244115103`) geometry-তে reverse direction-এ পড়েছে; বাকি segment-গুলোর legal direction-কে অগ্রাধিকার দেওয়া হয়েছে। অর্থাৎ chain একটানা, তবে OSM-এর সব oneway tag-এর সঙ্গে পুরোপুরি সামঞ্জস্যপূর্ণ নয়।
 
-- All meshes are runtime-generated boxes/cylinders; they are temporary test geometry.
-- The OSM route data is present, but the current Godot road mesh is not proven to follow a correctly assembled, geographically aligned route.
-- Traffic behavior is simplified movement, not the requested lane-aware AI.
-- Fuel, fare, mission and damage values are simplified prototype logic.
-- Full OSM tags and source data needed to classify carriageways and infer lane/width defaults are not present in the compact route JSON.
-- No production 3D bus, traffic, environment or audio assets are included.
+`oneway`, `lanes`, `width`, `highway`, `name`, `bridge`, `layer` সহ প্রতিটি selected way-এর সব source tag `segments[].tags`-এ সংরক্ষিত। নির্বাচিত ১০৭টি segment-এর মধ্যে ১০৭টিতে `highway` ও `name`, ১০৩টিতে `oneway`, ১০০টিতে `lanes`, ৪৩টিতে `bridge` ও `layer`; কোনো segment-এ `width` tag ছিল না, তাই road width 7 m fallback।
 
-### Not yet done
+**316 বনাম 423:** আগের 316-way audit-এ latitude 22.35°N-এর দক্ষিণের ways বাদ ছিল; 423-way সেটে সেই cutoff-এর নিচের আরও 107টি way ছিল।
 
-1. Obtain/retain complete OSM source tags and verify the N1 Dhaka–Chattogram relation/route, carriageways, route order, and mapped discontinuities.
-2. Validate all 8 divisions and 64 districts, route geometry, road names and places.
-3. Assemble and geographically align N1 in Godot; implement and verify route-following driving with controls, HUD, and camera modes.
-4. Convert OSM roads, bridges and landmarks into streamed game chunks with LOD.
-5. Replace all procedural test geometry with original/licensed game assets.
-6. Implement full traffic AI, passenger stops, fuel pumps, garage, save/load, GPS/minimap and bilingual localization.
-7. Add online multiplayer only after the offline game loop is stable.
-8. Install/verify Godot Android export template and export a signed APK.
-9. Run the APK on a real Android device and profile low-end performance.
+সম্পূর্ণ route data: [`data/n1_route.json`](data/n1_route.json)। Top-down view: [`evidence/n1_route_topdown.png`](evidence/n1_route_topdown.png)। উৎস: [Geofabrik Bangladesh](https://download.geofabrik.de/asia/bangladesh/), [OSM route relation](https://wiki.openstreetmap.org/wiki/Relation:route), [Bangladesh RHD N1 record](https://rhd.gov.bd/OnlineRoadNetwork/roaddetail.asp?RoadID=1958)।
 
-## Delivery rule
+## Godot driving prototype — runtime যাচাই বাকি
 
-Every phase must be tested before the next phase. A phase is only called complete when the behavior is actually verified. The final APK will be delivered only after the real-device smoke test; until then, any APK is a development artifact.
+`main.gd`-এ route-এর উপর placeholder box-bus, rear-follow camera, keyboard ও touch accelerator/brake/steering, left-side lane offset, road-এর মধ্যে lateral bounds, এবং speed/fuel/gear/distance HUD আছে। Headless Godot 4.7.2 import এবং পাঁচ-frame smoke run সফল হয়েছে। এখনও windowed visual test, control test, বা 10 km drive evidence নেওয়া হয়নি; তাই gameplay সম্পূর্ণ বলে দাবি করা হচ্ছে না।
+
+## Android debug APK — workflow যোগ হয়েছে, Actions run বাকি
+
+`.github/workflows/android-debug.yml` Godot 4.7.2 ও matching export templates দিয়ে Android ARM64 debug APK বানিয়ে artifact হিসেবে upload করার জন্য তৈরি। Local Android SDK/build-tools ও export templates নেই, তাই local APK export হয়নি। GitHub Actions চালিয়ে সফল build এবং APK download URL পাওয়া এখনো বাকি।
+
+## উৎসের নোট
+
+PBF snapshot: `bangladesh-261205.osm.pbf`, 2026-12-05; downloaded file SHA-256: `ce11ea77a8c5ac3cc23f713e8efe239944047911df45617a378015099eaec547`। মূল PBF `source-data/`-তে local-only; Git-এ commit করা হয় না।
