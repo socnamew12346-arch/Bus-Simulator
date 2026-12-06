@@ -1,0 +1,197 @@
+{
+  "source": "OpenStreetMap",
+  "ref": "N1",
+  "input_segment_count": 423,
+  "endpoint_snap_tolerance_m": 20.0,
+  "method": "Each OSM way is an edge; way endpoints within tolerance are connected.",
+  "mapped_way_length_sum_km": 585.285,
+  "connected_component_count": 18,
+  "components": [
+    {
+      "way_count": 328,
+      "mapped_length_km": 508.982,
+      "bbox_lonlat": [
+        90.402512,
+        22.32758,
+        91.854992,
+        23.723623
+      ]
+    },
+    {
+      "way_count": 50,
+      "mapped_length_km": 54.607,
+      "bbox_lonlat": [
+        91.85686,
+        22.054351,
+        92.109228,
+        22.315957
+      ]
+    },
+    {
+      "way_count": 5,
+      "mapped_length_km": 7.604,
+      "bbox_lonlat": [
+        92.086134,
+        21.991506,
+        92.109209,
+        22.05275
+      ]
+    },
+    {
+      "way_count": 18,
+      "mapped_length_km": 4.744,
+      "bbox_lonlat": [
+        91.851469,
+        22.31099,
+        91.856906,
+        22.331587
+      ]
+    },
+    {
+      "way_count": 2,
+      "mapped_length_km": 2.783,
+      "bbox_lonlat": [
+        91.839955,
+        22.364321,
+        91.851011,
+        22.36876
+      ]
+    },
+    {
+      "way_count": 2,
+      "mapped_length_km": 2.389,
+      "bbox_lonlat": [
+        91.16388,
+        23.417935,
+        91.174275,
+        23.423043
+      ]
+    },
+    {
+      "way_count": 2,
+      "mapped_length_km": 1.695,
+      "bbox_lonlat": [
+        91.53321,
+        22.892061,
+        91.535236,
+        22.900335
+      ]
+    },
+    {
+      "way_count": 1,
+      "mapped_length_km": 1.294,
+      "bbox_lonlat": [
+        91.703967,
+        22.514012,
+        91.711285,
+        22.522524
+      ]
+    },
+    {
+      "way_count": 1,
+      "mapped_length_km": 0.431,
+      "bbox_lonlat": [
+        90.518454,
+        23.703989,
+        90.521829,
+        23.705618
+      ]
+    },
+    {
+      "way_count": 1,
+      "mapped_length_km": 0.395,
+      "bbox_lonlat": [
+        90.521413,
+        23.704693,
+        90.524742,
+        23.706284
+      ]
+    },
+    {
+      "way_count": 1,
+      "mapped_length_km": 0.138,
+      "bbox_lonlat": [
+        91.856626,
+        22.310662,
+        91.857051,
+        22.311058
+      ]
+    },
+    {
+      "way_count": 1,
+      "mapped_length_km": 0.055,
+      "bbox_lonlat": [
+        91.720463,
+        22.480725,
+        91.720987,
+        22.480851
+      ]
+    },
+    {
+      "way_count": 2,
+      "mapped_length_km": 0.036,
+      "bbox_lonlat": [
+        91.557992,
+        22.807329,
+        91.558206,
+        22.807546
+      ]
+    },
+    {
+      "way_count": 2,
+      "mapped_length_km": 0.032,
+      "bbox_lonlat": [
+        91.586795,
+        22.755423,
+        91.587006,
+        22.755618
+      ]
+    },
+    {
+      "way_count": 2,
+      "mapped_length_km": 0.032,
+      "bbox_lonlat": [
+        91.552953,
+        22.822813,
+        91.55314,
+        22.823011
+      ]
+    },
+    {
+      "way_count": 2,
+      "mapped_length_km": 0.025,
+      "bbox_lonlat": [
+        90.993451,
+        23.491457,
+        90.993663,
+        23.491619
+      ]
+    },
+    {
+      "way_count": 2,
+      "mapped_length_km": 0.025,
+      "bbox_lonlat": [
+        91.572455,
+        22.774642,
+        91.572617,
+        22.774811
+      ]
+    },
+    {
+      "way_count": 1,
+      "mapped_length_km": 0.018,
+      "bbox_lonlat": [
+        91.567538,
+        22.784708,
+        91.567672,
+        22.784772
+      ]
+    }
+  ],
+  "limitations": [
+    "Mapped way-length sum can include parallel carriageways and is not a single-route distance.",
+    "The compact route input omits oneway, lanes, width, and highway tags; carriageways cannot be classified reliably.",
+    "A disconnected component is an endpoint-topology finding, not proof of a physical road gap.",
+    "This audit does not reorder or bridge geometry; missing links must be checked against full OSM data."
+  ]
+}
