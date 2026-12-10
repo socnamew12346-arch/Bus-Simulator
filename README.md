@@ -30,9 +30,9 @@ Godot 4.7.2 headless import এবং windowed Xvfb run সফল। W/↑ accel
 
 বাসটি লাল box-mesh placeholder; road-ও OSM centerline থেকে তৈরি সরল একক-carriageway mesh—বাস্তব bus model, traffic, terrain বা physics handling নয়। Extracted route 236.036 km; local projection ও rounding-এর কারণে game HUD মোট 235.99 km দেখায়।
 
-## Android debug APK — export blocker সংশোধনাধীন
+## Android debug APK — build সফল
 
-`.github/workflows/android-debug.yml` Godot 4.7.2 Android ARM64 debug APK artifact তৈরির workflow। GitHub Actions Android SDK package install এবং Godot import পার করেছে; export ধাপে `Import ETC2 ASTC` setting বন্ধ থাকার কারণে ব্যর্থ হয়েছে। Setting `project.godot`-এ চালু করা হয়েছে। নতুন Actions run সফল না হওয়া পর্যন্ত APK বা download link দেওয়া যাচ্ছে না।
+`.github/workflows/android-debug.yml` Godot 4.7.2 Android ARM64 debug APK artifact তৈরি করেছে। GitHub Actions run [48601532644](https://github.com/socnamew12346-arch/Bus-Simulator/actions/runs/48601532644) সফল; `Bangladesh-Bus-Simulator-debug-APK` artifact-এর মধ্যে 28.3 MB APK আছে এবং এটি 2027-01-09 পর্যন্ত রাখা হবে। Android device-এ install/run আলাদাভাবে যাচাই করা হয়নি।
 
 ## উৎসের নোট
 
