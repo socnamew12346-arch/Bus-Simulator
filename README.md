@@ -24,13 +24,15 @@
 
 সম্পূর্ণ route data: [`data/n1_route.json`](data/n1_route.json)। Top-down view: [`evidence/n1_route_topdown.png`](evidence/n1_route_topdown.png)। উৎস: [Geofabrik Bangladesh](https://download.geofabrik.de/asia/bangladesh/), [OSM route relation](https://wiki.openstreetmap.org/wiki/Relation:route), [Bangladesh RHD N1 record](https://rhd.gov.bd/OnlineRoadNetwork/roaddetail.asp?RoadID=1958)।
 
-## Godot driving prototype — runtime যাচাই বাকি
+## Godot driving prototype — Xvfb-এ চালিয়ে যাচাই হয়েছে
 
-`main.gd`-এ route-এর উপর placeholder box-bus, rear-follow camera, keyboard ও touch accelerator/brake/steering, left-side lane offset, road-এর মধ্যে lateral bounds, এবং speed/fuel/gear/distance HUD আছে। Headless Godot 4.7.2 import এবং পাঁচ-frame smoke run সফল হয়েছে। এখনও windowed visual test, control test, বা 10 km drive evidence নেওয়া হয়নি; তাই gameplay সম্পূর্ণ বলে দাবি করা হচ্ছে না।
+Godot 4.7.2 headless import এবং windowed Xvfb run সফল। W/↑ acceleration, S/↓ brake, A/← ও D/→ steering পরীক্ষা হয়েছে; bus-এর lateral offset road bounds-এর মধ্যে clamp হয় এবং বাম পাশের carriageway-তে থাকে। HUD-এ speed, simulated fuel, gear ও route distance দেখা যায়। Dhaka-start drive-এ HUD **10.20 km** দেখালে screenshot নেওয়া হয়েছে; পাঁচটি প্রমাণচিত্রের HUD যথাক্রমে 1.95, 3.96, 5.96, 7.97 ও 10.20 km।
 
-## Android debug APK — workflow যোগ হয়েছে, Actions run বাকি
+বাসটি লাল box-mesh placeholder; road-ও OSM centerline থেকে তৈরি সরল একক-carriageway mesh—বাস্তব bus model, traffic, terrain বা physics handling নয়। Extracted route 236.036 km; local projection ও rounding-এর কারণে game HUD মোট 235.99 km দেখায়।
 
-`.github/workflows/android-debug.yml` Godot 4.7.2 ও matching export templates দিয়ে Android ARM64 debug APK বানিয়ে artifact হিসেবে upload করার জন্য তৈরি। Local Android SDK/build-tools ও export templates নেই, তাই local APK export হয়নি। GitHub Actions চালিয়ে সফল build এবং APK download URL পাওয়া এখনো বাকি।
+## Android debug APK — export blocker সংশোধনাধীন
+
+`.github/workflows/android-debug.yml` Godot 4.7.2 Android ARM64 debug APK artifact তৈরির workflow। GitHub Actions Android SDK package install এবং Godot import পার করেছে; export ধাপে `Import ETC2 ASTC` setting বন্ধ থাকার কারণে ব্যর্থ হয়েছে। Setting `project.godot`-এ চালু করা হয়েছে। নতুন Actions run সফল না হওয়া পর্যন্ত APK বা download link দেওয়া যাচ্ছে না।
 
 ## উৎসের নোট
 
